@@ -1,0 +1,378 @@
+/* ==========================================================================
+   🎨 CONFIGURAÇÕES GERAIS & VARIÁVEIS (Estética Dark Minimalista)
+   ========================================================================== */
+:root {
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --card-hover: #2a2a2a;
+    --text-primary: #ffffff;
+    --text-secondary: #aaaaaa;
+    --accent-color: #ff3333; /* Vermelho esportivo discreto para destaques */
+    --font-stack: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    font-family: var(--font-stack);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   🏎️ 1. BARRA DE NAVEGAÇÃO FIXA (TOP NAV)
+   ========================================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 100%);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5%;
+    z-index: 1000;
+    transition: background 0.3s ease;
+}
+
+.navbar:hover {
+    background: rgba(18, 18, 18, 0.95);
+}
+
+.nav-brand {
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.nav-links a {
+    color: var(--text-primary);
+    font-size: 1.4rem;
+    margin-left: 20px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--accent-color);
+}
+
+/* ==========================================================================
+   📸 2. HERO HEADER (Imagem de Entrada em Tela Cheia)
+   ========================================================================== */
+.hero-header {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    /* Substitua pelo nome/caminho real da sua foto com vários carros */
+    background-image: url('./assets/Yellow_Porsche.png'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Efeito Parallax elegante no Desktop */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Overlay escuro para garantir contraste e leitura do texto central */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(18,18,18,0.3) 0%, rgba(18,18,18,1) 95%);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+}
+
+/* ⌨️ Título com Animação Máquina de Escrever */
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 300; /* Fonte fina estilo premium */
+    text-transform: uppercase;
+    color: var(--text-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap; /* Evita quebras problemáticas em telas médias */
+}
+
+/* Texto principal sendo digitado */
+.typewriter-text {
+    display: inline-block;
+    font-family: var(--font-stack);
+    overflow: hidden; /* Mantém as letras ocultas antes de serem digitadas */
+    border-right: 3px solid var(--text-primary); /* Cursor mecânico piscante */
+    white-space: nowrap; /* Impede a quebra de linha durante a animação */
+    letter-spacing: 4px;
+    width: 0; /* Começa oculto */
+    
+    /* Configuração das animações sincronizadas (13 caracteres) */
+    animation: 
+        typing 2.5s steps(13, end) forwards,
+        blink 0.75s step-end infinite;
+}
+
+/* Termo "Store" aparecendo de forma fluida */
+.italic-store {
+    font-style: italic;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 1px;
+    opacity: 0;
+    /* Aguarda 2.6s (término da digitação) para iniciar o fade-in */
+    animation: fadeInStore 1s ease-out 2.6s forwards; 
+}
+
+/* ==========================================================================
+   🛍️ 3. CONTEÚDO PRINCIPAL DA LOJA (MAIN)
+   ========================================================================== */
+.store-container {
+    max-width: 1200px;
+    margin: -40px auto 60px auto; /* Sobe levemente sobre o gradiente do header */
+    padding: 0 20px;
+    position: relative;
+    z-index: 20;
+}
+
+/* Caixa de Aviso de Afiliado (AliExpress) */
+.affiliate-disclaimer {
+    background-color: rgba(30, 30, 30, 0.6);
+    border: 1px solid #2a2a2a;
+    border-left: 3px solid var(--text-secondary);
+    padding: 15px 20px;
+    border-radius: 4px;
+    margin-bottom: 40px;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.affiliate-disclaimer p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.affiliate-disclaimer i {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+/* Estrutura das Seções */
+.store-section {
+    margin-bottom: 50px;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+    border-left: 4px solid var(--text-primary);
+    padding-left: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mobile-toggle-icon {
+    display: none; /* Oculto no desktop */
+    font-size: 1.1rem;
+    transition: transform 0.3s ease;
+}
+
+/* ==========================================================================
+   📐 4. GRID DE PRODUTOS (Modo Desktop: 3 Colunas)
+   ========================================================================== */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    transition: max-height 0.4s ease-in-out, opacity 0.3s ease;
+}
+
+/* Estilização dos Cards de Produto */
+.product-card {
+    background-color: var(--card-bg);
+    border-radius: 4px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--text-primary);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    background-color: var(--card-hover);
+}
+
+.product-image {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* Força a imagem a ser perfeitamente quadrada */
+    background-color: #2c2c2c;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.05);
+}
+
+.product-info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.product-info h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* Adiciona "..." caso o título do produto seja muito grande */
+}
+
+.product-price {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   🏁 5. FOOTER & ENGENHARIA DE ANIMAÇÃO KEYFRAMES
+   ========================================================================== */
+.store-footer {
+    text-align: center;
+    padding: 40px 0;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    border-top: 1px solid #222;
+}
+
+/* Controla a abertura mecânica dos caracteres */
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+/* Controla o pulso transparente/opaco do cursor vertical */
+@keyframes blink {
+    from, to { border-color: transparent; }
+    50% { border-color: var(--text-primary); }
+}
+
+/* Controla a entrada suave do texto complementar "Store" */
+@keyframes fadeInStore {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================================================
+   📱 6. MEDIA QUERY (Comportamento Mobile / Telas até 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .hero-header {
+        background-attachment: scroll; /* Melhora a performance de rolagem no celular */
+    }
+
+    .navbar {
+        padding: 0 20px;
+    }
+
+    /* Ajustes críticos para a animação de digitação não quebrar no mobile */
+    .hero-title {
+        font-size: 1.8rem;
+        gap: 8px;
+        flex-direction: column; /* Joga o "Store" para baixo organizadamente */
+    }
+
+    .typewriter-text {
+        letter-spacing: 2px;
+        animation: typing 2.5s steps(13, end) forwards;
+        border-right: none; /* Remove cursor no celular para evitar desalinhamento visual */
+    }
+    
+    .italic-store {
+        animation-delay: 2.5s;
+    }
+
+    /* Ajuste de escala da caixa de aviso */
+    .affiliate-disclaimer p {
+        font-size: 0.8rem;
+        align-items: flex-start;
+    }
+    
+    .affiliate-disclaimer i {
+        margin-top: 2px;
+    }
+
+    /* Transforma os títulos em botões colapsáveis via JS */
+    .section-title {
+        cursor: pointer;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #222;
+        margin-bottom: 15px;
+    }
+
+    .mobile-toggle-icon {
+        display: block; /* Revela a setinha indicadora de clique */
+    }
+
+    /* Oculta os produtos por padrão no mobile */
+    .products-grid {
+        grid-template-columns: 1fr; /* Força empilhamento vertical único */
+        gap: 20px;
+        max-height: 0;
+        opacity: 0;
+        overflow: hidden;
+    }
+
+    /* Classe dinâmica inserida pelo script.js para revelação fluida */
+    .store-section.active .products-grid {
+        max-height: 1500px; 
+        opacity: 1;
+        margin-top: 15px;
+        margin-bottom: 25px;
+    }
+
+    /* Rotaciona a seta e adiciona o detalhe cromático na seção aberta */
+    .store-section.active .mobile-toggle-icon {
+        transform: rotate(180deg);
+        color: var(--accent-color);
+    }
+}
